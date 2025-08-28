@@ -23,7 +23,7 @@ func register(w http.ResponseWriter, r *http.Request) {
 	username := r.FormValue("username")
 	password := r.FormValue("password")
 
-	if len(username) > 0 || len(password) > 0 {
+	if len(username) == 0 || len(password) == 0 {
 		err := http.StatusNotAcceptable
 		http.Error(w, "Invalid username or password", err)
 		return
